@@ -6,7 +6,7 @@ export const translations = {
     house: { hu: "Aura Vendégház", en: "Aura Guest House" },
     gallery: { hu: "Galéria", en: "Gallery" },
     rules: { hu: "Házirend", en: "House Rules" },
-    host: { hu: "Foglalás", en: "Booking" }, // VISSZACSINÁLVA: Maradt az eredeti felirat
+    host: { hu: "Foglalás", en: "Booking" },
   },
 
   hero: {
@@ -30,7 +30,7 @@ export const translations = {
       { 
         hu: { title: "ÁR", desc: "200 000 Ft / éj / teljes ház\n(16 fő felett és újévkor egyedi ár)" }, 
         en: { title: "PRICE", desc: "200 000 HUF / night / entire house\n(Custom price for New Year or above 16 person)" } 
-      }, // SIKERESEN HOZZÁADVA: Az Ár kártya lett a legelső elem
+      },
       { hu: { title: "4+1 szoba", desc: "14–16 fő részére, francia ágyak" }, en: { title: "4+1 rooms", desc: "For 14–16 guests, king-size beds" } },
       { hu: { title: "Klíma", desc: "Hűtő-fűtő klíma egész évben" }, en: { title: "Air conditioning", desc: "Heating & cooling all year round" } },
       { hu: { title: "Gyerekbarát", desc: "Etetőszék, utazóágy, babakonyha" }, en: { title: "Child-friendly", desc: "High chair, travel cot, play kitchen" } },
@@ -39,7 +39,7 @@ export const translations = {
       { hu: { title: "Parkolás", desc: "Akár 6-8 autónak" }, en: { title: "Parking", desc: "Space for 6–8 cars" } },
       { hu: { title: "Felszerelt konyha", desc: "Mosogatógép, Nespresso, air fryer" }, en: { title: "Fully equipped kitchen", desc: "Dishwasher, Nespresso, air fryer" } },
       { hu: { title: "Szórakozás", desc: "Biliárd, vetítő, nagy tetőtér" }, en: { title: "Entertainment", desc: "Billiards, projector, spacious loft" } },
-      { hu: { title: "Szauna", desc: "6 fő részére" }, en: { title: "Sauna", desc: "For 6 people" } }, // Integrált Szauna szekció
+      { hu: { title: "Szauna", desc: "6 fő részére" }, en: { title: "Sauna", desc: "For 6 people" } },
     ],
     livingTitle: { hu: "Nappali & Konyha", en: "Living Room & Kitchen" },
     livingItems: {
@@ -132,9 +132,8 @@ export const translations = {
       rooms: { hu: "Szobák", en: "Bedrooms" },
       bathroom: { hu: "Fürdőszobák", en: "Bathrooms" },
     },
-    // TELJESEN ÁTRENDEZETT ÉS SZINKRONIZÁLT LEÍRÁSOK TÖMBJE
     imageAlts: [
-      { hu: "A ház kívülről – homlokzat", en: "House exterior – facade" },
+      { hu: "A house kívülről – homlokzat", en: "House exterior – facade" },
       { hu: "Kert – sziklakert felülről", en: "Garden – rock garden from above" },
       { hu: "Kert – ösvény nyáron", en: "Garden – pathway in summer" },
       { hu: "Kert – ösvény és sziklák", en: "Garden – pathway and rocks" },
@@ -166,6 +165,23 @@ export const translations = {
       { hu: "Grillezés a kertben", en: "Grilling in the garden" },
       { hu: "Bogrács a teraszon", en: "Cauldron cooking on the terrace" },
       { hu: "A ház a kertből – grillel", en: "House from the garden – with grill" },
+
+      // 4. Blokkrész: Új közösségi terek (Jakuzzi 1-8, Terasz 1-3, Tetőtér 1-4)
+      { hu: "Kültéri jakuzzi", en: "Outdoor jacuzzi" },
+      { hu: "Jakuzzi a kertben", en: "Jacuzzi in the garden" },
+      { hu: "Jakuzzi – pihenőrész", en: "Jacuzzi – relaxation area" },
+      { hu: "Jakuzzi – részlet", en: "Jacuzzi – detail" },
+      { hu: "Jakuzzi – esti hangulat", en: "Jacuzzi – evening atmosphere" },
+      { hu: "Jakuzzi és terasz", en: "Jacuzzi and terrace" },
+      { hu: "Jakuzzi – kerti kilátás", en: "Jacuzzi – garden view" },
+      { hu: "Jakuzzi – wellness sarok", en: "Jacuzzi – wellness corner" },
+      { hu: "Terasz – kiülő", en: "Terrace – seating area" },
+      { hu: "Terasz – étkező rész", en: "Terrace – dining area" },
+      { hu: "Terasz – kerti kapcsolat", en: "Terrace – garden view" },
+      { hu: "Tetőtér – közösségi tér", en: "Loft – common area" },
+      { hu: "Tetőtér – részlet", en: "Loft – detail" },
+      { hu: "Tetőtér – kikapcsolódás", en: "Loft – recreation space" },
+      { hu: "Tetőtér – teljes nézet", en: "Loft – full view" },
       
       // Szobák alapértelmezett szekció
       { hu: "Hálószoba – kék fal, francia ágy", en: "Bedroom – teal accent wall, king bed" },
