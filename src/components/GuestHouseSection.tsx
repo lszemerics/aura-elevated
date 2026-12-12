@@ -2,30 +2,28 @@ import { useState } from "react";
 import interiorLiving from "@/assets/aura-vendeghaz-living.jpg";
 import interiorAttic from "@/assets/aura-vendeghaz-attic.jpg";
 import gardenImg from "@/assets/aura-vendeghaz-garden.jpg";
-import { Bed, Snowflake, Baby, Trees, Wifi, Car, UtensilsCrossed, Tv, Flame, Banknote } from "lucide-react";
+import { Bed, Snowflake, Baby, Trees, Wifi, Car, UtensilsCrossed, Tv, Flame, Banknote, Waves } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { translations, pick } from "@/lib/translations";
 
-const featureIcons = [Banknote, Bed, Snowflake, Baby, Trees, Wifi, Car, UtensilsCrossed, Tv, Flame];
+const featureIcons = [Banknote, Bed, Snowflake, Baby, Trees, Wifi, Car, UtensilsCrossed, Tv, Flame, Waves];
 
 const GuestHouseSection = () => {
   const lang = useLang();
   const t = translations.house;
 
-  // Összeállítjuk a tiszta adatlistát (helyőrzők nélkül)
   let displayFeatures = [];
 
   // 1. Ár kártya beszúrása legelőre
   displayFeatures.push({
     hu: { title: "ÁR", desc: "200 000 Ft / éj / teljes ház\n(16 fő felett és újévkor egyedi ár)" },
-    en: { title: "PRICE", desc: "200 000 HUF / night / entire house\n(Custom price for New Year and above 16 person)" }
+    en: { title: "PRICE", desc: "200 000 HUF / night / entire house\n(Custom price for New Year or above 16 person)" }
   });
 
   // 2. Alapértelmezett elemek hozzáadása
   if (t.features && Array.isArray(t.features)) {
-    // Kiszűrjük az esetlegesen ott maradt árat, hogy ne duplikálódjon
     const baseFeatures = t.features.filter(f => {
-      const title = ((f as any)[lang] || (f as any)).title?.toUpperCase();
+      const title = (f[lang] || f).title?.toUpperCase();
       return title !== "ÁR" && title !== "PRICE";
     });
     displayFeatures = [...displayFeatures, ...baseFeatures];
@@ -33,7 +31,7 @@ const GuestHouseSection = () => {
 
   // 3. Szauna biztonsági ellenőrzése
   const hasSauna = displayFeatures.some(f => {
-    const title = ((f as any)[lang] || (f as any)).title?.toUpperCase();
+    const title = (f[lang] || f).title?.toUpperCase();
     return title === "SZAUNA" || title === "SAUNA";
   });
 
@@ -41,6 +39,19 @@ const GuestHouseSection = () => {
     displayFeatures.push({
       hu: { title: "SZAUNA", desc: "6 fő részére" },
       en: { title: "SAUNA", desc: "For 6 people" }
+    });
+  }
+
+  // 4. Jakuzzi biztonsági ellenőrzése
+  const hasJacuzzi = displayFeatures.some(f => {
+    const title = (f[lang] || f).title?.toUpperCase();
+    return title === "JAKUZZI" || title === "JACUZZI";
+  });
+
+  if (!hasJacuzzi) {
+    displayFeatures.push({
+      hu: { title: "JAKUZZI", desc: "Kültéri melegvizes jakuzzi" },
+      en: { title: "JACUZZI", desc: "Outdoor heated jacuzzi" }
     });
   }
 
@@ -64,7 +75,7 @@ const GuestHouseSection = () => {
         </p>
       </div>
 
-      {/* JAVÍTOTT FEATURE GRID: Flexbox alapú elrendezés, ami asztali nézetben középre rendezi a csonka sorokat */}
+      {/* Feature Grid - Flexbox középre igazítással */}
       <div className="container mx-auto px-6 pb-24 max-w-5xl">
         <div className="flex flex-wrap justify-center gap-4">
           {displayFeatures.map((f, i) => {
