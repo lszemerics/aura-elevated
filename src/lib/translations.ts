@@ -40,6 +40,7 @@ export const translations = {
       { hu: { title: "Felszerelt konyha", desc: "Mosogatógép, Nespresso, air fryer" }, en: { title: "Fully equipped kitchen", desc: "Dishwasher, Nespresso, air fryer" } },
       { hu: { title: "Szórakozás", desc: "Biliárd, vetítő, nagy tetőtér" }, en: { title: "Entertainment", desc: "Billiards, projector, spacious loft" } },
       { hu: { title: "Szauna", desc: "6 fő részére" }, en: { title: "Sauna", desc: "For 6 people" } },
+      { hu: { title: "Jakuzzi", desc: "Kültéri melegvizes jakuzzi" }, en: { title: "Jacuzzi", desc: "Outdoor heated jacuzzi" } },
     ],
     livingTitle: { hu: "Nappali & Konyha", en: "Living Room & Kitchen" },
     livingItems: {
