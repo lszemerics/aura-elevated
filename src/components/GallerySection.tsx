@@ -41,9 +41,25 @@ import koz2 from "@/assets/aura-vendeghaz-koz_2.jpg";
 import deliSzoba1 from "@/assets/aura-vendeghaz-deli_szoba_1.jpg";
 import deliSzoba2 from "@/assets/aura-vendeghaz-deli_szoba_2.jpg";
 
+// --- ÚJ KÖZÖSSÉGI TEREK IMPORTOK (JAKUZZI, TERASZ, TETŐTÉR) ---
+import jacuzzy1 from "@/assets/jacuzzy1.jpg";
+import jakuzzy2 from "@/assets/jakuzzy2.jpg";
+import jakuzzy3 from "@/assets/jakuzzy3.jpg";
+import jakuzzy4 from "@/assets/jakuzzy4.jpg";
+import jakuzy5 from "@/assets/jakuzy5.jpg";
+import jakuzzy6 from "@/assets/jakuzzy6.jpg";
+import jakuzzy7 from "@/assets/jakuzzy7.jpg";
+import jakuzzy8 from "@/assets/jakuzzy8.jpg";
+import terasz1 from "@/assets/Terasz.jpg";
+import terasz2 from "@/assets/teras2.jpg";
+import terasz3 from "@/assets/terasz3.jpg";
+import tetoter1 from "@/assets/tetoter1.jpg";
+import tetoter2 from "@/assets/tetoter2.jpg";
+import tetoter3 from "@/assets/tetoter3.jpg";
+import tetoter4 from "@/assets/tetoter4.jpg";
+
 type Category = "all" | "exterior" | "living" | "rooms" | "bathroom";
 
-// GOLYÓÁLLÓ INTELIGENS FELOLDÓ: Minden lehetséges Lovable/Vite JSON struktúrát kibont stringé
 const resolveSrc = (asset: any): string => {
   if (!asset) return "";
   if (typeof asset === "string") return asset;
@@ -90,6 +106,23 @@ const imageSources = [
   { src: resolveSrc(koz10), category: "living" as const },
   { src: resolveSrc(koz3), category: "living" as const },
   { src: resolveSrc(koz11), category: "living" as const },
+
+  // 4. Blokkrész: Új közösségi terek (Jakuzzi 1-8, Terasz 1-3, Tetőtér 1-4)
+  { src: resolveSrc(jacuzzy1), category: "living" as const },
+  { src: resolveSrc(jakuzzy2), category: "living" as const },
+  { src: resolveSrc(jakuzzy3), category: "living" as const },
+  { src: resolveSrc(jakuzzy4), category: "living" as const },
+  { src: resolveSrc(jakuzy5), category: "living" as const },
+  { src: resolveSrc(jakuzzy6), category: "living" as const },
+  { src: resolveSrc(jakuzzy7), category: "living" as const },
+  { src: resolveSrc(jakuzzy8), category: "living" as const },
+  { src: resolveSrc(terasz1), category: "living" as const },
+  { src: resolveSrc(terasz2), category: "living" as const },
+  { src: resolveSrc(terasz3), category: "living" as const },
+  { src: resolveSrc(tetoter1), category: "living" as const },
+  { src: resolveSrc(tetoter2), category: "living" as const },
+  { src: resolveSrc(tetoter3), category: "living" as const },
+  { src: resolveSrc(tetoter4), category: "living" as const },
 
   // Szobák szekció
   { src: resolveSrc(galleryBedroom1), category: "rooms" as const },
@@ -186,7 +219,7 @@ const GallerySection = () => {
           </div>
         </div>
 
-        {/* Galéria Grid - Ha a kép forrása üres vagy nem valid string, meg sem jelenik a doboz */}
+        {/* Galéria Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
           {filtered.map((img, i) => {
             if (!img.src || typeof img.src !== "string" || img.src.trim() === "") {
